@@ -1,0 +1,11 @@
+package com.tasker.scenes
+
+data class SceneSpec(
+    val id: String,
+    val elements: List<SceneElement>
+)
+
+sealed interface SceneElement {
+    data class Button(val label: String, val variable: String) : SceneElement
+    data class Text(val text: String) : SceneElement
+}

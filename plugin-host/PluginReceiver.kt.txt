@@ -1,0 +1,13 @@
+package com.tasker.plugin
+
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import com.tasker.diagnostics.LogRepo
+
+class PluginReceiver(private val logRepo: LogRepo) : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val pluginId = intent.component?.flattenToShortString() ?: "unknown"
+        logRepo.log("Received plugin result from $pluginId")
+    }
+}

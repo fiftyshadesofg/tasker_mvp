@@ -1,0 +1,16 @@
+# Power Tuning (M4)
+
+**Goals**
+- Keep idle drain under 1% / 24h
+- Avoid unbounded wakeups
+
+**Guidelines**
+- Prefer inexact alarms; batch work at 15 min cadence
+- Use foreground service only while active editing or long-running tasks
+- Backoff retries using `BackoffStrategy`
+- Turn off listeners for disabled profiles
+- Use `JobScheduler`/`WorkManager` for network-bound long ops
+
+**Doze Checks**
+- Test with `adb shell dumpsys deviceidle step` and observe logs
+- Ensure alarms resume within expected windows after maintenance

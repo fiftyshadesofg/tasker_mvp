@@ -1,0 +1,14 @@
+# Diagnostics & Recovery Harness
+
+**Components**
+- Structured logs (LogRepo)
+- RecoveryManager for queued tasks replay
+- CrashSafeStateStore for minimal crash-state persistence
+
+**Test Playbook**
+1. Trigger a task with 'wait' 10s and kill process (`adb shell am kill <pkg>`)
+2. Relaunch app (or boot device) and inspect logs
+3. Validate no duplicate task runs after recovery
+
+**Battery Soak**
+- 24h run: record wakeups from `dumpsys batterystats` and ensure thresholds

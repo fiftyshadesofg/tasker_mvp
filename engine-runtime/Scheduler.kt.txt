@@ -1,0 +1,22 @@
+package com.tasker.engine.runtime
+
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+/**
+ * Inexact scheduler for periodic maintenance (log rotation, cleanup).
+ */
+class Scheduler(private val scope: CoroutineScope = CoroutineScope(Dispatchers.Default)) {
+    fun start() {
+        scope.launch {
+            while (true) {
+                try {
+                    // Placeholder: rotate logs, cleanup temp files, etc.
+                } catch (_: Throwable) {}
+                delay(15 * 60 * 1000L) // 15 minutes
+            }
+        }
+    }
+}

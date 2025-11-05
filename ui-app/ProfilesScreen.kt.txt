@@ -1,0 +1,29 @@
+package com.tasker.ui
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+
+@Composable
+fun ProfilesScreen(
+    profiles: List<String>,
+    onAdd: () -> Unit,
+    onSelect: (String) -> Unit
+) {
+    Scaffold(
+        floatingActionButton = {
+            FloatingActionButton(onClick = onAdd) { Text("+") }
+        }
+    ) { padding ->
+        Column(modifier = Modifier.padding(padding).padding(16.dp)) {
+            profiles.forEach { name ->
+                Card(
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                    onClick = { onSelect(name) }
+                ) { Text(name, modifier = Modifier.padding(16.dp)) }
+            }
+        }
+    }
+}

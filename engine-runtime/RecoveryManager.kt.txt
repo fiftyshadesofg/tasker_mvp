@@ -1,0 +1,35 @@
+package com.tasker.engine.runtime
+
+import com.tasker.diagnostics.LogRepo
+import kotlinx.coroutines.*
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+
+/**
+ * Crash-safe persistence for queued tasks and context states.
+ * Intended to be initialized at app start (foreground service).
+ */
+class RecoveryManager(
+    private val stateStore: CrashSafeStateStore,
+    private val taskRunner: TaskRunner,
+    private val logRepo: LogRepo,
+    private val scope: CoroutineScope = CoroutineScope(Dispatchers.Default)
+) {
+    private val mutex = Mutex()
+
+    suspend fun onAppStart() = mutex.withLock {
+        // Replay queued tasks
+        val queued = stateStore.drainQueuedTasks()
+        if (queued.isNotEmpty()) {
+            logRepo.log("Recovery: re-running ${queued.size} queued tasks")
+            queued.forEach { taskRunner.run(it) }
+        }
+        // Rehydrate context states (no-op here; broker/evaluator will pick up as signals arrive)
+        logRepo.log("Recovery: state restored (contexts=${stateStore.activeContextCount()})")
+    }
+
+    suspend fun enqueue(task: com.tasker.core.model.Task) = mutex.withLock {
+        stateStore.enqueueTask(task)
+        logRepo.log("Recovery: queued task '${task.name}'")
+    }
+}

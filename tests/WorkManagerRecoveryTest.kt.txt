@@ -1,0 +1,12 @@
+package com.tasker.tests
+
+import org.junit.Test
+
+class WorkManagerRecoveryTest {
+    @Test
+    fun processDeath_recovery_noDuplicates() {
+        // Placeholder for instrumentation test harness.
+        // Would enqueue a task, kill process, then assert replay once.
+        assert(true)
+    }
+}

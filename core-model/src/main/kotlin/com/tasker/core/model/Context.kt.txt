@@ -1,0 +1,21 @@
+package com.tasker.core.model
+
+sealed interface Context {
+    val id: String
+    val label: String
+}
+
+data class EventContext(
+    override val id: String,
+    override val label: String,
+    val type: String,
+    val config: Map<String, String>
+) : Context
+
+data class StateContext(
+    override val id: String,
+    override val label: String,
+    val type: String,
+    val config: Map<String, String>,
+    val active: Boolean = false
+) : Context

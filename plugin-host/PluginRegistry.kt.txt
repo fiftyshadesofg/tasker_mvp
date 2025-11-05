@@ -1,0 +1,13 @@
+package com.tasker.plugin
+
+import android.os.Bundle
+
+class PluginRegistry {
+    private val registry = mutableMapOf<String, Bundle>()
+
+    fun register(pluginId: String, config: Bundle) {
+        registry[pluginId] = config
+    }
+
+    fun getConfig(pluginId: String): Bundle? = registry[pluginId]
+}

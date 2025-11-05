@@ -1,0 +1,5 @@
+rootProject.name = "TaskerEngine"
+
+include(":core-model")
+include(":engine-runtime")
+include(":diagnostics")

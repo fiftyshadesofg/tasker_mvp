@@ -1,0 +1,11 @@
+package com.tasker.storage.entity
+
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "tasks")
+data class TaskEntity(
+    @PrimaryKey val id: String,
+    val profileId: String,
+    val name: String
+)

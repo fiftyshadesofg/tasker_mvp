@@ -1,0 +1,5 @@
+package com.tasker.engine.runtime
+
+class VariableResolver {
+    fun resolve(value: String): String = value
+}

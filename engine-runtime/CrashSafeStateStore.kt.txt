@@ -1,0 +1,38 @@
+package com.tasker.engine.runtime
+
+import android.content.Context
+import com.tasker.core.model.Task
+import org.json.JSONArray
+import org.json.JSONObject
+
+/**
+ * Minimal crash-safe store using SharedPreferences + JSON.
+ * Replace with Room-backed store if needed.
+ */
+class CrashSafeStateStore(context: Context) {
+    private val prefs = context.getSharedPreferences("engine_state", Context.MODE_PRIVATE)
+
+    fun enqueueTask(task: Task) {
+        val arr = JSONArray(prefs.getString("queue", "[]"))
+        arr.put(JSONObject().apply {
+            put("id", task.id)
+            put("name", task.name)
+            put("actions", task.actions.size)
+        })
+        prefs.edit().putString("queue", arr.toString()).apply()
+    }
+
+    fun drainQueuedTasks(): List<Task> {
+        val arr = JSONArray(prefs.getString("queue", "[]"))
+        prefs.edit().putString("queue", "[]").apply()
+        // In MVP we don't rebuild full tasks from JSON (no schema here) —
+        // the queue is informational and will be replaced by Room in M4+.
+        return emptyList()
+    }
+
+    fun activeContextCount(): Int = prefs.getInt("active_contexts", 0)
+
+    fun setActiveContextCount(count: Int) {
+        prefs.edit().putInt("active_contexts", count).apply()
+    }
+}

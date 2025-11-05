@@ -1,0 +1,10 @@
+package com.tasker.core.model
+
+data class Profile(
+    val id: String,
+    val name: String,
+    val contexts: List<Context>,
+    val entryTask: Task,
+    val exitTask: Task? = null,
+    val enabled: Boolean = true
+)

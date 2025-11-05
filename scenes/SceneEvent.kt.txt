@@ -1,0 +1,5 @@
+package com.tasker.scenes
+
+sealed class SceneEvent {
+    data class Click(val variable: String) : SceneEvent()
+}

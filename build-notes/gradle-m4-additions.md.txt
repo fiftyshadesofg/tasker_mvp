@@ -1,0 +1,8 @@
+# Gradle Additions for M4
+
+- Add instrumentation test dependencies:
+  - androidx.test:runner
+  - androidx.test.ext:junit
+  - androidx.work:work-testing
+
+- Consider a :diagnostics-test module to isolate soak tests.

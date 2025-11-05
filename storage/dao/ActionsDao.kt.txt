@@ -1,0 +1,16 @@
+package com.tasker.storage.dao
+
+import androidx.room.*
+import com.tasker.storage.entity.ActionEntity
+
+@Dao
+interface ActionsDao {
+    @Query("SELECT * FROM actions WHERE taskId = :taskId ORDER BY `index` ASC")
+    suspend fun actionsForTask(taskId: String): List<ActionEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAll(actions: List<ActionEntity>)
+
+    @Query("DELETE FROM actions WHERE taskId = :taskId")
+    suspend fun clearForTask(taskId: String)
+}

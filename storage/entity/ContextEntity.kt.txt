@@ -1,0 +1,12 @@
+package com.tasker.storage.entity
+
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "contexts")
+data class ContextEntity(
+    @PrimaryKey val id: String,
+    val profileId: String,
+    val type: String,
+    val configJson: String
+)

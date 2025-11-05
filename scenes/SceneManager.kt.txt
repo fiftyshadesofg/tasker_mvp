@@ -1,0 +1,20 @@
+package com.tasker.scenes
+
+import androidx.compose.runtime.mutableStateOf
+import com.tasker.diagnostics.LogRepo
+
+class SceneManager(private val logRepo: LogRepo) {
+    private val activeScene = mutableStateOf<SceneSpec?>(null)
+
+    fun show(scene: SceneSpec) {
+        logRepo.log("Showing scene: ${scene.id}")
+        activeScene.value = scene
+    }
+
+    fun hide() {
+        logRepo.log("Hiding scene")
+        activeScene.value = null
+    }
+
+    fun current() = activeScene
+}

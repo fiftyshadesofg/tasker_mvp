@@ -1,0 +1,7 @@
+package com.tasker.plugin
+
+data class PluginResult(
+    val success: Boolean,
+    val outputVars: Map<String, String> = emptyMap(),
+    val errorMessage: String? = null
+)

@@ -1,0 +1,16 @@
+package com.tasker.storage
+
+import androidx.room.Database
+import androidx.room.RoomDatabase
+import com.tasker.storage.dao.*
+import com.tasker.storage.entity.*
+
+@Database(
+    entities = [ProfileEntity::class, ContextEntity::class, TaskEntity::class, ActionEntity::class],
+    version = 1
+)
+abstract class AppDatabase : RoomDatabase() {
+    abstract fun profilesDao(): ProfilesDao
+    abstract fun tasksDao(): TasksDao
+    abstract fun actionsDao(): ActionsDao
+}

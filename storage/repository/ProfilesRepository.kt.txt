@@ -1,0 +1,11 @@
+package com.tasker.storage.repository
+
+import com.tasker.storage.dao.ProfilesDao
+import com.tasker.storage.entity.ProfileEntity
+import kotlinx.coroutines.flow.Flow
+
+class ProfilesRepository(private val dao: ProfilesDao) {
+    fun profiles(): Flow<List<ProfileEntity>> = dao.getAll()
+    suspend fun upsert(profile: ProfileEntity) = dao.upsert(profile)
+    suspend fun delete(profile: ProfileEntity) = dao.delete(profile)
+}

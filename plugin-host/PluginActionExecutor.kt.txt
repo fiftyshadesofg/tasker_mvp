@@ -1,0 +1,27 @@
+package com.tasker.plugin
+
+import android.content.Context
+import android.content.Intent
+import com.tasker.diagnostics.LogRepo
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+class PluginActionExecutor(
+    private val context: Context,
+    private val logRepo: LogRepo
+) {
+    suspend fun execute(pluginId: String, config: android.os.Bundle): PluginResult =
+        withContext(Dispatchers.IO) {
+            return@withContext try {
+                val intent = Intent(PluginContracts.ACTION_FIRE_SETTING).apply {
+                    setClassName(pluginId.substringBefore('/'), pluginId.substringAfter('/'))
+                    putExtra(PluginContracts.EXTRA_BUNDLE, config)
+                }
+                context.sendBroadcast(intent)
+                logRepo.log("Plugin fired: $pluginId")
+                PluginResult(success = true)
+            } catch (t: Throwable) {
+                PluginResult(false, errorMessage = t.message)
+            }
+        }
+}

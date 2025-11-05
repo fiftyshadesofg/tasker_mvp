@@ -1,0 +1,17 @@
+package com.tasker.engine.runtime
+
+import kotlin.math.min
+
+/**
+ * Exponential backoff with jitter for retryable actions (HTTP, Shell).
+ */
+class BackoffStrategy(
+    private val baseMs: Long = 500,
+    private val maxMs: Long = 60_000
+) {
+    fun nextDelayMs(attempt: Int): Long {
+        val capped = min(maxMs, baseMs * (1 shl attempt))
+        val jitter = (0..(capped / 5).toInt()).random().toLong()
+        return capped - jitter
+    }
+}
